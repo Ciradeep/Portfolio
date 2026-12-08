@@ -125,12 +125,9 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+        <div className="pt-8 flex items-center justify-center sm:justify-start text-xs font-mono text-slate-500">
           <p>
             &copy; {CURRENT_YEAR} Ciradeep US. All rights reserved.
-          </p>
-          <p className="flex items-center gap-1.5">
-            <span>Built with React, TypeScript &amp; Tailwind CSS</span>
           </p>
         </div>
 
