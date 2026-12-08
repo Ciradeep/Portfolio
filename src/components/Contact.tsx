@@ -56,19 +56,34 @@ export const Contact: React.FC = () => {
     setSubmitError(null);
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${PERSONAL_INFO.email}`, {
+      const useWeb3Forms = Boolean(PERSONAL_INFO.web3formsKey.trim());
+      const endpoint = useWeb3Forms
+        ? 'https://api.web3forms.com/submit'
+        : `https://formsubmit.co/ajax/${PERSONAL_INFO.email}`;
+
+      const payload = useWeb3Forms
+        ? {
+            access_key: PERSONAL_INFO.web3formsKey.trim(),
+            name: formState.name,
+            email: formState.email,
+            subject: formState.subject || `Portfolio Inquiry from ${formState.name}`,
+            message: formState.message,
+          }
+        : {
+            name: formState.name,
+            email: formState.email,
+            subject: formState.subject || `Portfolio Inquiry from ${formState.name}`,
+            message: formState.message,
+            _subject: formState.subject || `New Portfolio Message from ${formState.name}`,
+          };
+
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          name: formState.name,
-          email: formState.email,
-          subject: formState.subject || `Portfolio Inquiry from ${formState.name}`,
-          message: formState.message,
-          _subject: formState.subject || `New Portfolio Message from ${formState.name}`,
-        }),
+        body: JSON.stringify(payload),
       });
 
       const data = await response.json().catch(() => null);

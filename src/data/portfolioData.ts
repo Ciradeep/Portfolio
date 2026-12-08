@@ -58,6 +58,7 @@ export const PERSONAL_INFO = {
   github: "https://github.com/Ciradeep",
   linkedin: "https://linkedin.com/in/ciradeep-us-74ba1831a",
   location: "Tamil Nadu, India",
+  web3formsKey: "",
   resumePath: `${import.meta.env.BASE_URL}Ciradeep_US_Resume.pdf`
 };
 
