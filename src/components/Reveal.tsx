@@ -22,7 +22,7 @@ export const Reveal: React.FC<RevealProps> = ({
   children,
   variant = 'fade-up',
   delay = 0,
-  duration = 700,
+  duration = 550,
   className = '',
 }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -61,8 +61,7 @@ export const Reveal: React.FC<RevealProps> = ({
       style={{
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? 'translate3d(0, 0, 0) scale(1)' : hiddenTransforms[variant],
-        filter: isVisible ? 'blur(0px)' : 'blur(4px)',
-        transitionProperty: 'opacity, transform, filter',
+        transitionProperty: 'opacity, transform',
         transitionDuration: `${duration}ms`,
         transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
         transitionDelay: `${delay}ms`,

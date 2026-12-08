@@ -2,40 +2,34 @@ import React from 'react';
 import { 
   GraduationCap, 
   MapPin, 
-  Sparkles, 
   CheckCircle2,
   Layers
 } from 'lucide-react';
 import { EDUCATION_DATA } from '../data/portfolioData';
 import { Reveal } from './Reveal';
+import { SectionHeader } from './SectionHeader';
 
 export const Education: React.FC = () => {
   return (
-    <section id="education" className="relative py-24 sm:py-32 overflow-hidden border-t border-white/[0.04]">
+    <section id="education" className="relative py-20 sm:py-24 overflow-hidden bg-[#0b0e19]/90 section-divider-top">
       {/* Background glow */}
       <div className="absolute top-1/3 left-1/4 w-[450px] h-[450px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 right-1/4 w-[350px] h-[350px] bg-purple-600/10 rounded-full blur-[130px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header */}
-        <Reveal variant="fade-up" className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/40 border border-purple-500/30 text-purple-300 text-xs font-mono uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-            <span>Academic Foundation</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Formal <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-indigo-300 to-blue-400">Education</span>
-          </h2>
-          <p className="text-slate-400 text-base sm:text-lg max-w-2xl mt-4">
-            Undergraduate engineering education blending electronic fundamentals with software engineering.
-          </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mt-4" />
-        </Reveal>
+        <SectionHeader
+          number="05"
+          label="Academic Foundation"
+          title="Formal"
+          highlight="Education"
+          subtitle="Undergraduate engineering education blending electronics fundamentals with software engineering."
+          accent="blue"
+        />
 
         {/* Education Timeline Card */}
-        <Reveal variant="scale-in" delay={100} className="max-w-4xl mx-auto">
-          <div className="rounded-3xl glass-card border border-white/10 p-6 sm:p-10 lg:p-12 relative overflow-hidden glow-card">
+        <Reveal variant="scale-in" delay={100} className="w-full">
+          <div className="rounded-3xl glass-card border border-white/10 border-l-4 border-l-blue-500/70 p-6 sm:p-10 lg:p-12 relative overflow-hidden glow-card">
             
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-8 border-b border-white/10">
               

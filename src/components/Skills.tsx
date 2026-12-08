@@ -4,13 +4,13 @@ import {
   Database, 
   Binary, 
   Layout, 
-  Sparkles, 
   Code2, 
   Terminal,
   Cpu
 } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
 import { Reveal } from './Reveal';
+import { SectionHeader } from './SectionHeader';
 
 export const Skills: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -35,30 +35,25 @@ export const Skills: React.FC = () => {
     : SKILL_CATEGORIES.filter(cat => cat.title.toLowerCase().includes(selectedCategory.toLowerCase()));
 
   return (
-    <section id="skills" className="relative py-24 sm:py-32 overflow-hidden border-t border-white/[0.04]">
+    <section id="skills" className="relative py-20 sm:py-24 overflow-hidden bg-[#06070c] section-divider-top">
+      <div className="absolute inset-0 bg-line-grid opacity-55 pointer-events-none" />
       {/* Background glow effects */}
       <div className="absolute top-1/3 right-1/4 w-[450px] h-[450px] bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-1/4 left-1/4 w-[450px] h-[450px] bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header */}
-        <Reveal variant="fade-up" className="flex flex-col items-center text-center mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/40 border border-purple-500/30 text-purple-300 text-xs font-mono uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-            <span>Technical Capabilities</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-indigo-300 to-blue-400">Skills</span>
-          </h2>
-          <p className="text-slate-400 text-base sm:text-lg max-w-2xl mt-4">
-            Focused on robust Java backend architecture, database modeling, and algorithmic problem-solving.
-          </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mt-4" />
-        </Reveal>
+        <SectionHeader
+          number="02"
+          label="Technical Stack"
+          title="Technical"
+          highlight="Skills"
+          subtitle="Focused on robust Java backend architecture, relational database modeling, and algorithmic problem-solving."
+          accent="blue"
+        />
 
         {/* Filter Pills */}
-        <Reveal variant="fade-up" delay={100} className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <Reveal variant="fade-up" delay={100} className="flex flex-wrap items-center justify-start gap-2 mb-10">
           <button
             onClick={() => setSelectedCategory('all')}
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${

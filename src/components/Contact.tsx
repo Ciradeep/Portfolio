@@ -4,7 +4,6 @@ import {
   Copy, 
   Check, 
   Send, 
-  Sparkles, 
   MapPin, 
   ArrowUpRight,
   MessageSquare
@@ -12,6 +11,7 @@ import {
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { Reveal } from './Reveal';
+import { SectionHeader } from './SectionHeader';
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -47,27 +47,22 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32 overflow-hidden border-t border-white/[0.04]">
+    <section id="contact" className="relative py-20 sm:py-24 overflow-hidden bg-[#06070c] section-divider-top">
+      <div className="absolute inset-0 bg-line-grid opacity-45 pointer-events-none" />
       {/* Background glow effects */}
       <div className="absolute top-1/2 left-1/3 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute bottom-10 right-1/4 w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header */}
-        <Reveal variant="fade-up" className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/40 border border-purple-500/30 text-purple-300 text-xs font-mono uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-            <span>Get In Touch</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Let&apos;s <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-indigo-300 to-blue-400">Connect</span>
-          </h2>
-          <p className="text-slate-400 text-base sm:text-lg max-w-2xl mt-4">
-            Available for software developer internships, full-time positions, and technical collaborations.
-          </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mt-4" />
-        </Reveal>
+        <SectionHeader
+          number="06"
+          label="Get In Touch"
+          title="Let's"
+          highlight="Connect"
+          subtitle="Available for software developer internships, backend roles, and technical collaborations."
+          accent="purple"
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           

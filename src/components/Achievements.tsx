@@ -2,39 +2,34 @@ import React from 'react';
 import { 
   Trophy, 
   Award, 
-  Sparkles, 
   ShieldCheck,
   Star
 } from 'lucide-react';
 import { ACHIEVEMENTS } from '../data/portfolioData';
 import { Reveal } from './Reveal';
+import { SectionHeader } from './SectionHeader';
 
 export const Achievements: React.FC = () => {
   return (
-    <section id="achievements" className="relative py-24 sm:py-32 overflow-hidden border-t border-white/[0.04]">
+    <section id="achievements" className="relative py-20 sm:py-24 overflow-hidden bg-[#06070c] section-divider-top">
+      <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
       {/* Background glow */}
       <div className="absolute top-1/2 right-1/4 w-[400px] h-[400px] bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 left-1/4 w-[400px] h-[400px] bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header */}
-        <Reveal variant="fade-up" className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/40 border border-purple-500/30 text-purple-300 text-xs font-mono uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-            <span>Honors &amp; Recognition</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Key <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-indigo-300 to-blue-400">Achievements</span>
-          </h2>
-          <p className="text-slate-400 text-base sm:text-lg max-w-2xl mt-4">
-            Validated milestones and competitive technical challenges.
-          </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mt-4" />
-        </Reveal>
+        <SectionHeader
+          number="04"
+          label="Honors & Certifications"
+          title="Key"
+          highlight="Achievements"
+          subtitle="Validated milestones, hackathon shortlists, and verified programming certifications."
+          accent="amber"
+        />
 
         {/* Achievement Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {ACHIEVEMENTS.map((item, idx) => (
             <Reveal
               key={item.id}
