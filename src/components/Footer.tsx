@@ -106,16 +106,11 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Back to top & Status */}
+          {/* Back to top */}
           <div className="md:col-span-3 flex flex-col justify-between items-start md:items-end">
-            <div>
-              <span className="text-xs font-mono uppercase tracking-wider text-slate-400 block mb-2 md:text-right">
-                Status
-              </span>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                Open to Internships
-              </span>
+            <div className="text-xs font-mono text-slate-400 md:text-right space-y-1">
+              <span className="uppercase tracking-wider block text-slate-500">Location</span>
+              <span className="text-slate-300 block">{PERSONAL_INFO.location}</span>
             </div>
 
             <button

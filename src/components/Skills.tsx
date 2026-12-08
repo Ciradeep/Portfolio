@@ -10,6 +10,7 @@ import {
   Cpu
 } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 export const Skills: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -42,7 +43,7 @@ export const Skills: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-14">
+        <Reveal variant="fade-up" className="flex flex-col items-center text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/40 border border-purple-500/30 text-purple-300 text-xs font-mono uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5 text-purple-400" />
             <span>Technical Capabilities</span>
@@ -54,10 +55,10 @@ export const Skills: React.FC = () => {
             Focused on robust Java backend architecture, database modeling, and algorithmic problem-solving.
           </p>
           <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mt-4" />
-        </div>
+        </Reveal>
 
         {/* Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <Reveal variant="fade-up" delay={100} className="flex flex-wrap items-center justify-center gap-2 mb-12">
           <button
             onClick={() => setSelectedCategory('all')}
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
@@ -108,13 +109,15 @@ export const Skills: React.FC = () => {
           >
             Web Fundamentals
           </button>
-        </div>
+        </Reveal>
 
         {/* Skill Category Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filteredCategories.map((category) => (
-            <div
+          {filteredCategories.map((category, idx) => (
+            <Reveal
               key={category.title}
+              variant="fade-up"
+              delay={idx * 90}
               className="rounded-2xl glass-card border border-white/10 p-6 sm:p-8 flex flex-col justify-between glow-card"
             >
               <div>
@@ -169,12 +172,12 @@ export const Skills: React.FC = () => {
                 </span>
                 <span className="text-slate-400">{category.skills.length} core competencies</span>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
 
         {/* Highlighted Tech Stack Banner */}
-        <div className="mt-14 p-6 sm:p-8 rounded-2xl glass-panel border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <Reveal variant="scale-in" delay={120} className="mt-14 p-6 sm:p-8 rounded-2xl glass-panel border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="p-3 rounded-xl bg-gradient-to-br from-purple-500/20 to-blue-500/20 border border-purple-500/30 text-purple-300">
               <Cpu className="w-7 h-7" />
@@ -199,7 +202,7 @@ export const Skills: React.FC = () => {
               </span>
             ))}
           </div>
-        </div>
+        </Reveal>
 
       </div>
     </section>

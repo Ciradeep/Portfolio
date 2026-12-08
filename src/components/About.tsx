@@ -10,6 +10,7 @@ import {
   ArrowUpRight
 } from 'lucide-react';
 import { ABOUT_DETAILS, EDUCATION_DATA } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 export const About: React.FC = () => {
   return (
@@ -21,7 +22,7 @@ export const About: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="flex flex-col items-center text-center mb-16">
+        <Reveal variant="fade-up" className="flex flex-col items-center text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/40 border border-purple-500/30 text-purple-300 text-xs font-mono uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5 text-purple-400" />
             <span>Profile &amp; Background</span>
@@ -30,13 +31,13 @@ export const About: React.FC = () => {
             About <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-indigo-300 to-blue-400">Me</span>
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mt-4" />
-        </div>
+        </Reveal>
 
         {/* Top Split: Narrative & Highlight Box */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch mb-16">
           
           {/* Main Story */}
-          <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
+          <Reveal variant="fade-left" delay={80} className="lg:col-span-7 flex flex-col justify-center space-y-5">
             <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug">
               Bridging Electronics Engineering with Robust <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-400">Java Backend Development</span>
             </h3>
@@ -63,10 +64,10 @@ export const About: React.FC = () => {
                 <span>Relational Database Systems</span>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Quick Academic & Focus Badge Card */}
-          <div className="lg:col-span-5 flex flex-col justify-between p-6 sm:p-8 rounded-2xl glass-card border border-white/10 glow-card relative overflow-hidden">
+          <Reveal variant="fade-right" delay={160} className="lg:col-span-5 flex flex-col justify-between p-6 sm:p-8 rounded-2xl glass-card border border-white/10 glow-card relative overflow-hidden">
             <div className="space-y-6">
               <div className="flex items-start justify-between">
                 <div className="p-3 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400">
@@ -109,7 +110,7 @@ export const About: React.FC = () => {
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
-          </div>
+          </Reveal>
 
         </div>
 
@@ -124,8 +125,10 @@ export const About: React.FC = () => {
             ];
 
             return (
-              <div
+              <Reveal
                 key={trait.title}
+                variant="fade-up"
+                delay={index * 90}
                 className="p-6 rounded-2xl glass-card border border-white/10 flex flex-col justify-between group hover:border-purple-500/40 transition-all duration-300"
               >
                 <div>
@@ -139,7 +142,7 @@ export const About: React.FC = () => {
                     {trait.desc}
                   </p>
                 </div>
-              </div>
+              </Reveal>
             );
           })}
         </div>

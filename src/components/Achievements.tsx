@@ -7,6 +7,7 @@ import {
   Star
 } from 'lucide-react';
 import { ACHIEVEMENTS } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 export const Achievements: React.FC = () => {
   return (
@@ -18,7 +19,7 @@ export const Achievements: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
+        <Reveal variant="fade-up" className="flex flex-col items-center text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/40 border border-purple-500/30 text-purple-300 text-xs font-mono uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5 text-purple-400" />
             <span>Honors &amp; Recognition</span>
@@ -30,13 +31,15 @@ export const Achievements: React.FC = () => {
             Validated milestones and competitive technical challenges.
           </p>
           <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mt-4" />
-        </div>
+        </Reveal>
 
         {/* Achievement Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {ACHIEVEMENTS.map((item) => (
-            <div
+          {ACHIEVEMENTS.map((item, idx) => (
+            <Reveal
               key={item.id}
+              variant="fade-up"
+              delay={idx * 120}
               className="rounded-3xl glass-card border border-white/10 p-6 sm:p-8 flex flex-col justify-between glow-card relative overflow-hidden group hover:border-purple-500/40 transition-all duration-300"
             >
               {/* Subtle card glow */}
@@ -83,7 +86,7 @@ export const Achievements: React.FC = () => {
                 <span className="text-slate-400">{item.category}</span>
               </div>
 
-            </div>
+            </Reveal>
           ))}
         </div>
 

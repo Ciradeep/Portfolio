@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from './Icons';
+import { Reveal } from './Reveal';
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -54,7 +55,7 @@ export const Contact: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
+        <Reveal variant="fade-up" className="flex flex-col items-center text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/40 border border-purple-500/30 text-purple-300 text-xs font-mono uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5 text-purple-400" />
             <span>Get In Touch</span>
@@ -66,12 +67,12 @@ export const Contact: React.FC = () => {
             Available for software developer internships, full-time positions, and technical collaborations.
           </p>
           <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mt-4" />
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
           {/* Left Column: Direct Contact Info & Socials */}
-          <div className="lg:col-span-5 space-y-6">
+          <Reveal variant="fade-left" delay={80} className="lg:col-span-5 space-y-6">
             
             {/* Quick Pitch */}
             <div className="rounded-2xl glass-card border border-white/10 p-6 sm:p-8 glow-card">
@@ -183,10 +184,10 @@ export const Contact: React.FC = () => {
               </a>
             </div>
 
-          </div>
+          </Reveal>
 
           {/* Right Column: Contact Message Form */}
-          <div className="lg:col-span-7">
+          <Reveal variant="fade-right" delay={160} className="lg:col-span-7">
             <div className="rounded-2xl glass-card border border-white/10 p-6 sm:p-10 glow-card">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-2.5 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400">
@@ -311,7 +312,7 @@ export const Contact: React.FC = () => {
                 </form>
               )}
             </div>
-          </div>
+          </Reveal>
 
         </div>
 

@@ -7,6 +7,7 @@ import {
   Layers
 } from 'lucide-react';
 import { EDUCATION_DATA } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 export const Education: React.FC = () => {
   return (
@@ -18,7 +19,7 @@ export const Education: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
+        <Reveal variant="fade-up" className="flex flex-col items-center text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/40 border border-purple-500/30 text-purple-300 text-xs font-mono uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5 text-purple-400" />
             <span>Academic Foundation</span>
@@ -30,10 +31,10 @@ export const Education: React.FC = () => {
             Undergraduate engineering education blending electronic fundamentals with software engineering.
           </p>
           <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mt-4" />
-        </div>
+        </Reveal>
 
         {/* Education Timeline Card */}
-        <div className="max-w-4xl mx-auto">
+        <Reveal variant="scale-in" delay={100} className="max-w-4xl mx-auto">
           <div className="rounded-3xl glass-card border border-white/10 p-6 sm:p-10 lg:p-12 relative overflow-hidden glow-card">
             
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-8 border-b border-white/10">
@@ -95,7 +96,7 @@ export const Education: React.FC = () => {
             </div>
 
           </div>
-        </div>
+        </Reveal>
 
       </div>
     </section>

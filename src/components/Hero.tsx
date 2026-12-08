@@ -39,17 +39,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           {/* Left Column: Text & CTAs */}
           <div className="lg:col-span-7 flex flex-col items-start text-left min-w-0 w-full">
             
-            {/* Status Pill */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-purple-950/40 border border-purple-500/30 text-purple-300 text-xs font-mono mb-6 backdrop-blur-md shadow-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>{PERSONAL_INFO.status}</span>
-            </div>
-
             {/* Name */}
-            <div className="mb-2">
+            <div className="mb-2 animate-hero-enter" style={{ animationDelay: '60ms' }}>
               <span className="text-sm font-mono text-slate-400 uppercase tracking-widest block mb-1">
                 Hello, I am
               </span>
@@ -59,12 +50,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </div>
 
             {/* Headline */}
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-200 mt-2 mb-4">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-200 mt-2 mb-4 animate-hero-enter" style={{ animationDelay: '140ms' }}>
               Building Solutions <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-400">Through Code.</span>
             </h2>
 
             {/* Positioning Tags */}
-            <div className="flex flex-wrap items-center gap-2 my-2">
+            <div className="flex flex-wrap items-center gap-2 my-2 animate-hero-enter" style={{ animationDelay: '210ms' }}>
               {PERSONAL_INFO.titles.map((title) => (
                 <span
                   key={title}
@@ -76,12 +67,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </div>
 
             {/* Short Introduction */}
-            <p className="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-2xl mt-4 mb-8">
+            <p className="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-2xl mt-4 mb-8 animate-hero-enter" style={{ animationDelay: '280ms' }}>
               {PERSONAL_INFO.shortIntro} Specialized in designing robust Java architectures, Spring Boot services, and algorithmic problem-solving.
             </p>
 
             {/* Action Buttons & Social Icons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto animate-hero-enter" style={{ animationDelay: '350ms' }}>
               {/* View Projects */}
               <a
                 href="#projects"
@@ -150,7 +141,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           </div>
 
           {/* Right Column: Interactive Code IDE Card */}
-          <div className="lg:col-span-5 w-full min-w-0 max-w-full">
+          <div className="lg:col-span-5 w-full min-w-0 max-w-full animate-hero-enter" style={{ animationDelay: '220ms' }}>
             <div className="relative rounded-2xl glass-card overflow-hidden shadow-2xl border border-white/10 glow-card max-w-full">
               
               {/* Window Title Bar */}

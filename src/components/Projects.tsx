@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { PROJECTS, PERSONAL_INFO } from '../data/portfolioData';
 import { GithubIcon } from './Icons';
+import { Reveal } from './Reveal';
 
 export const Projects: React.FC = () => {
   return (
@@ -19,7 +20,7 @@ export const Projects: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
+        <Reveal variant="fade-up" className="flex flex-col items-center text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/40 border border-purple-500/30 text-purple-300 text-xs font-mono uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5 text-purple-400" />
             <span>Featured Engineering</span>
@@ -31,13 +32,15 @@ export const Projects: React.FC = () => {
             Real-world systems, architectural implementations, and problem-solving through code.
           </p>
           <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mt-4" />
-        </div>
+        </Reveal>
 
         {/* Projects List */}
         <div className="space-y-12">
-          {PROJECTS.map((project) => (
-            <div
+          {PROJECTS.map((project, idx) => (
+            <Reveal
               key={project.id}
+              variant="fade-up"
+              delay={idx * 100}
               className="rounded-3xl glass-card border border-white/10 p-6 sm:p-10 lg:p-12 relative overflow-hidden glow-card"
             >
               {/* Top ambient highlight inside card */}
@@ -187,12 +190,12 @@ export const Projects: React.FC = () => {
                 </div>
 
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
 
         {/* Easily Extendable Section Footer */}
-        <div className="mt-12 p-8 rounded-2xl glass-panel border border-dashed border-white/15 text-center flex flex-col items-center justify-center">
+        <Reveal variant="scale-in" delay={120} className="mt-12 p-8 rounded-2xl glass-panel border border-dashed border-white/15 text-center flex flex-col items-center justify-center">
           <div className="p-3 rounded-full bg-white/[0.04] text-purple-400 mb-3 border border-white/10">
             <FolderGit2 className="w-6 h-6" />
           </div>
@@ -211,7 +214,7 @@ export const Projects: React.FC = () => {
             <GithubIcon className="w-4 h-4" />
             <span>Explore Ciradeep on GitHub</span>
           </a>
-        </div>
+        </Reveal>
 
       </div>
     </section>
