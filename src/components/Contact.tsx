@@ -72,14 +72,25 @@ export const Contact: React.FC = () => {
       });
 
       const data = await response.json().catch(() => null);
-      if (!response.ok || (data && data.success === 'false')) {
-        throw new Error(data?.message || 'Unable to deliver message right now.');
+      const isSuccess =
+        response.ok &&
+        data &&
+        (data.success === true || data.success === 'true');
+
+      if (!isSuccess) {
+        throw new Error(
+          data?.message || 'Unable to deliver message automatically right now.'
+        );
       }
 
       setSubmitted(true);
-    } catch {
+    } catch (err) {
+      const msg =
+        err instanceof Error && err.message
+          ? err.message
+          : 'Could not send automatically right now.';
       setSubmitError(
-        `Could not send automatically right now. You can send directly via your email app or copy your message below.`
+        `${msg} You can also send directly via your email app or copy your message below.`
       );
     } finally {
       setIsSubmitting(false);
@@ -304,6 +315,7 @@ export const Contact: React.FC = () => {
                       </label>
                       <input
                         id="contact-name"
+                        name="name"
                         type="text"
                         required
                         value={formState.name}
@@ -320,6 +332,7 @@ export const Contact: React.FC = () => {
                       </label>
                       <input
                         id="contact-email"
+                        name="email"
                         type="email"
                         required
                         value={formState.email}
@@ -337,6 +350,7 @@ export const Contact: React.FC = () => {
                     </label>
                     <input
                       id="contact-subject"
+                      name="subject"
                       type="text"
                       value={formState.subject}
                       onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
@@ -352,6 +366,7 @@ export const Contact: React.FC = () => {
                     </label>
                     <textarea
                       id="contact-message"
+                      name="message"
                       required
                       rows={4}
                       value={formState.message}
