@@ -6,7 +6,9 @@ import {
   Send, 
   MapPin, 
   ArrowUpRight,
-  MessageSquare
+  MessageSquare,
+  AlertCircle,
+  ExternalLink
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from './Icons';
@@ -15,6 +17,7 @@ import { SectionHeader } from './SectionHeader';
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
+  const [copiedMsg, setCopiedMsg] = useState(false);
   const [formState, setFormState] = useState({
     name: '',
     email: '',
@@ -23,6 +26,7 @@ export const Contact: React.FC = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const copyEmail = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
@@ -30,20 +34,56 @@ export const Contact: React.FC = () => {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const buildMailtoUrl = () =>
+    `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
+      formState.subject || `Message from ${formState.name}`
+    )}&body=${encodeURIComponent(
+      `Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`
+    )}`;
+
+  const copyFormattedMessage = () => {
+    const formatted = `To: ${PERSONAL_INFO.email}\nSubject: ${
+      formState.subject || `Message from ${formState.name}`
+    }\nFrom: ${formState.name} (${formState.email})\n\n${formState.message}`;
+    navigator.clipboard.writeText(formatted);
+    setCopiedMsg(true);
+    setTimeout(() => setCopiedMsg(false), 2500);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError(null);
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${PERSONAL_INFO.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          subject: formState.subject || `Portfolio Inquiry from ${formState.name}`,
+          message: formState.message,
+          _subject: formState.subject || `New Portfolio Message from ${formState.name}`,
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+      if (!response.ok || (data && data.success === 'false')) {
+        throw new Error(data?.message || 'Unable to deliver message right now.');
+      }
+
       setSubmitted(true);
-      const mailtoUrl = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
-        formState.subject || `Message from ${formState.name}`
-      )}&body=${encodeURIComponent(
-        `Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`
-      )}`;
-      window.location.href = mailtoUrl;
-    }, 800);
+    } catch {
+      setSubmitError(
+        `Could not send automatically right now. You can send directly via your email app or copy your message below.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -204,23 +244,58 @@ export const Contact: React.FC = () => {
                     <Check className="w-6 h-6" />
                   </div>
                   <h4 className="text-lg font-bold text-white">
-                    Message Prepared!
+                    Message Sent!
                   </h4>
                   <p className="text-slate-300 text-sm max-w-md mx-auto">
-                    Your email client has been prepared with your message to <strong>{PERSONAL_INFO.email}</strong>.
+                    Thank you, <strong>{formState.name}</strong>. Your message has been delivered to <strong>{PERSONAL_INFO.email}</strong>.
                   </p>
                   <button
                     onClick={() => {
                       setSubmitted(false);
+                      setSubmitError(null);
                       setFormState({ name: '', email: '', subject: '', message: '' });
                     }}
-                    className="mt-3 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white transition-colors"
+                    className="mt-3 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white transition-colors cursor-pointer"
                   >
                     Send another message
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {submitError && (
+                    <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/35 text-amber-200 text-xs sm:text-sm space-y-3">
+                      <div className="flex items-start gap-2.5">
+                        <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                        <span>{submitError}</span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 pl-6">
+                        <a
+                          href={buildMailtoUrl()}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-100 text-xs font-medium transition-colors"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>Open in Email App</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={copyFormattedMessage}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-medium transition-colors cursor-pointer"
+                        >
+                          {copiedMsg ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 text-emerald-400" />
+                              <span className="text-emerald-300">Copied Message</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5" />
+                              <span>Copy Message</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Name */}
                     <div>
