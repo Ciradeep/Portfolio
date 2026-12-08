@@ -10,6 +10,17 @@ export const Footer: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const scrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('contact-name')?.focus({ preventScroll: true });
+      }, 450);
+    }
+  };
+
   return (
     <footer className="relative bg-[#05060a] border-t border-white/[0.06] pt-16 pb-12 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -49,9 +60,11 @@ export const Footer: React.FC = () => {
                 <LinkedinIcon className="w-4 h-4" />
               </a>
               <a
-                href={`mailto:${PERSONAL_INFO.email}`}
+                href="#contact"
+                onClick={scrollToContact}
                 className="p-2 rounded-lg bg-white/[0.04] text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
-                aria-label="Email"
+                aria-label="Send a message"
+                title={`Send a message (${PERSONAL_INFO.email})`}
               >
                 <Mail className="w-4 h-4" />
               </a>
