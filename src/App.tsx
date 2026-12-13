@@ -1,63 +1,94 @@
-import React, { useState } from 'react';
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Skills } from './components/Skills';
-import { Projects } from './components/Projects';
-import { Achievements } from './components/Achievements';
-import { Education } from './components/Education';
-import { Contact } from './components/Contact';
-import { Footer } from './components/Footer';
-import { ResumeModal } from './components/ResumeModal';
-import { ScrollProgress } from './components/ScrollProgress';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
+import { Navbar } from './components/Navbar/Navbar';
+import { Footer } from './components/Footer/Footer';
+import { GradientBackground } from './components/GradientBackground/GradientBackground';
+import { NAV_ITEMS, navIndex } from './data/navigation';
+import { PERSONAL_INFO } from './data/personalInfo';
+import { useRoute, type PageId } from './lib/router';
+import { useIdleMount, usePrefersReducedMotion } from './lib/hooks';
+
+/* Code-split every page; Home is requested first by the initial route. */
+const loaders = {
+  home: () => import('./pages/Home/Home'),
+  about: () => import('./pages/About/About'),
+  skills: () => import('./pages/Skills/Skills'),
+  projects: () => import('./pages/Projects/Projects'),
+  profiles: () => import('./pages/CodingProfiles/CodingProfiles'),
+  achievements: () => import('./pages/Achievements/Achievements'),
+  articles: () => import('./pages/Articles/Articles'),
+  resume: () => import('./pages/Resume/Resume'),
+  contact: () => import('./pages/Contact/Contact'),
+} satisfies Record<PageId, () => Promise<{ default: React.ComponentType<{ param?: string }> }>>;
+
+const PAGES = Object.fromEntries(Object.entries(loaders).map(([k, load]) => [k, lazy(load)])) as Record<
+  PageId,
+  React.LazyExoticComponent<React.ComponentType<{ param?: string }>>
+>;
+
+const ParticleBackground = lazy(() => import('./components/ParticleBackground/ParticleBackground'));
+
+const ScrollProgress: React.FC = () => {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 28 });
+  return <motion.div aria-hidden="true" style={{ scaleX }} className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-white/30 via-white to-white/30" />;
+};
+
+const PageFallback: React.FC = () => (
+  <div className="grid min-h-[100svh] place-items-center" aria-busy="true" aria-label="Loading page">
+    <motion.span
+      className="h-10 w-10 rounded-full border-2 border-white/40 border-t-white"
+      animate={{ rotate: 360 }}
+      transition={{ repeat: Infinity, duration: 0.8, ease: 'linear' }}
+    />
+  </div>
+);
 
 export const App: React.FC = () => {
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const route = useRoute();
+  const reduced = usePrefersReducedMotion();
+  const idle = useIdleMount(1200);
+  const nav = NAV_ITEMS[navIndex(route.page)];
+  const Current = PAGES[route.page];
+
+  // Title per page.
+  useEffect(() => {
+    document.title = route.page === 'home' ? `${PERSONAL_INFO.name} | ${PERSONAL_INFO.role}` : `${nav.label} · ${PERSONAL_INFO.name}`;
+  }, [route.page, nav.label]);
+
+  // Warm the other page chunks once the browser is idle so navigation is instant.
+  useEffect(() => {
+    if (idle) Object.values(loaders).forEach((load) => void load());
+  }, [idle]);
 
   return (
-    <div className="relative min-h-screen bg-[#07080d] text-slate-100 flex flex-col font-sans selection:bg-purple-500/30 selection:text-purple-200">
-      <ScrollProgress />
+    <MotionConfig reducedMotion="user">
+      <div className="noise relative min-h-[100svh] overflow-x-clip">
+        <GradientBackground variant={navIndex(route.page)} />
+        {idle && !reduced && (
+          <Suspense fallback={null}>
+            <ParticleBackground />
+          </Suspense>
+        )}
+        <ScrollProgress />
+        <Navbar active={route.page} />
 
-      {/* Dynamic Ambient Background Gradients with subtle scroll parallax */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div
-          className="absolute -top-40 left-1/2 w-[800px] h-[600px] bg-purple-900/10 rounded-full blur-[160px]"
-          style={{ transform: 'translate3d(-50%, calc(var(--scroll-y, 0px) * -0.04), 0)' }}
-        />
-        <div
-          className="absolute top-1/3 -left-40 w-[600px] h-[600px] bg-indigo-900/10 rounded-full blur-[160px]"
-          style={{ transform: 'translate3d(0, calc(var(--scroll-y, 0px) * 0.05), 0)' }}
-        />
-        <div
-          className="absolute top-2/3 -right-40 w-[600px] h-[600px] bg-blue-900/10 rounded-full blur-[160px]"
-          style={{ transform: 'translate3d(0, calc(var(--scroll-y, 0px) * -0.05), 0)' }}
-        />
+        <AnimatePresence
+          mode="wait"
+          initial={false}
+          onExitComplete={() => {
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+            document.getElementById('main')?.focus({ preventScroll: true });
+          }}
+        >
+          <Suspense key={route.key} fallback={<PageFallback />}>
+            <Current param={route.param} />
+          </Suspense>
+        </AnimatePresence>
+
+        <Footer />
       </div>
-
-      {/* Navigation Bar */}
-      <Navbar onOpenResume={() => setIsResumeOpen(true)} />
-
-      {/* Main Content Sections */}
-      <main className="relative z-10 flex-grow">
-        <Hero onOpenResume={() => setIsResumeOpen(true)} />
-        <About />
-        <Skills />
-        <Projects />
-        <Achievements />
-        <Education />
-        <Contact />
-      </main>
-
-      {/* Footer */}
-      <Footer />
-
-      {/* Resume Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
-
-    </div>
+    </MotionConfig>
   );
 };
 
