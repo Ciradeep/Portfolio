@@ -39,7 +39,6 @@ Pages use hash URLs (`#/projects/lantra`) so deep links work on GitHub Pages wit
 | Resume PDF | `public/Ciradeep_US_Resume.pdf` |
 
 ### Placeholders to fill in
-- **LeetCode / HackerRank URLs**: set `url` in `src/data/socialLinks.ts`. Until then the profile buttons and icons stay hidden; the stats shown come from the resume.
 - **Articles**: `ARTICLES` is empty, so the Articles page shows labelled "Coming soon" placeholders. Add entries to show real articles.
 - **Achievement dates / certificate links**: optional `date` and `url` fields in `src/data/achievements.ts`.
 

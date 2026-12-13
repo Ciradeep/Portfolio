@@ -10,17 +10,11 @@ export interface SocialLink {
   url: string;
 }
 
-/*
- * TODO(Ciradeep): add your LeetCode and HackerRank profile URLs below.
- * They were not present in the old site or the resume, so they are left empty
- * instead of guessing. As soon as a URL is filled in, every button, icon and
- * card that points to that profile appears across the site.
- */
 export const SOCIAL_LINKS: SocialLink[] = [
   { id: 'github', label: 'GitHub', handle: '@Ciradeep', url: 'https://github.com/Ciradeep' },
   { id: 'linkedin', label: 'LinkedIn', handle: 'ciradeep-us', url: 'https://linkedin.com/in/ciradeep-us-74ba1831a' },
-  { id: 'leetcode', label: 'LeetCode', handle: 'LeetCode', url: '' },
-  { id: 'hackerrank', label: 'HackerRank', handle: 'HackerRank', url: '' },
+  { id: 'leetcode', label: 'LeetCode', handle: 'Ciradeep_11', url: 'https://leetcode.com/u/Ciradeep_11/' },
+  { id: 'hackerrank', label: 'HackerRank', handle: 'ciradeepapril', url: 'https://www.hackerrank.com/profile/ciradeepapril' },
   { id: 'email', label: 'Email', handle: PERSONAL_INFO.email, url: `mailto:${PERSONAL_INFO.email}` },
 ];
 
